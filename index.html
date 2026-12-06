@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gulf Technology for Importing Salboukh Co.</title>
 <meta name="description" content="Graded gabbro, limestone and coastal stone for Kuwait's roads and sites, supplied from our yard in Mina Abdullah.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&family=Rajdhani:wght@700&display=swap">
 <style>
 /* GTC navy and blue, grade tags styled like the yard's blue signboards */
 :root {
@@ -41,19 +41,23 @@ p { margin: 0; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Intro */
-.intro { position: fixed; inset: 0; z-index: 50; background: var(--bg); display: flex; align-items: center; justify-content: center; transition: opacity .5s var(--ease), visibility .5s; }
-.intro.done { opacity: 0; visibility: hidden; }
+.intro { position: fixed; inset: 0; z-index: 50; background: #0A0E1A; display: flex; align-items: center; justify-content: center; transition: opacity .8s ease, visibility .8s ease; }
+.intro.done { opacity: 0; visibility: hidden; pointer-events: none; }
 .intro-inner { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; padding: 24px; }
-.intro-mark { width: 136px; height: auto; }
-.intro-ar { font-family: var(--arabic); font-size: 26px; font-weight: 500; direction: rtl; }
-.intro-en { font-size: 18px; color: var(--fg-2); margin-top: -18px; }
-.intro-rule { width: 160px; height: 2px; background: var(--line-2); border-radius: 1px; overflow: hidden; }
-.intro-rule span { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: left; animation: fill 1.4s var(--ease) forwards; transform: scaleX(0); }
+.intro-mark { width: min(220px, 46vw); height: auto; filter: drop-shadow(0 4px 24px rgba(74,156,199,.45)); animation: splashLogo .9s cubic-bezier(.22,1,.36,1) both; }
+.intro-name { display: flex; flex-direction: column; gap: 8px; animation: splashFade .9s ease .3s both; }
+.intro-ar { font-family: var(--arabic); font-size: clamp(16px, 2.4vw, 22px); font-weight: 600; direction: rtl; color: rgba(255,255,255,.8); text-shadow: 0 0 12px rgba(255,255,255,.4); }
+.intro-en { font-family: 'Rajdhani', var(--sans); font-size: clamp(12px, 1.8vw, 16px); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #fff; text-shadow: 0 0 14px rgba(255,255,255,.9), 0 0 28px rgba(74,156,199,.5); }
+.intro-rule { width: 0; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #4A9CC7, #2B8CBE); box-shadow: 0 0 10px rgba(74,156,199,.6); animation: splashBar 1.6s ease .4s forwards; }
+.intro-rule span { display: none; }
+@keyframes splashLogo { from { opacity: 0; transform: scale(.82) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes splashFade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes splashBar { from { width: 0; } to { width: min(320px, 60vw); } }
 @keyframes fill { to { transform: scaleX(1); } }
 
 /* Nav + hero */
 .hero { position: relative; overflow: hidden; }
-.hero-bg { position: absolute; inset: 0; background: url("assets/crusher.jpg") 62% 40% / cover no-repeat; }
+.hero-bg { position: absolute; inset: 0; background: url("images/crusher.jpg") 62% 40% / cover no-repeat; }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,22,36,.85) 0px, rgba(11,22,36,0) 160px), linear-gradient(90deg, rgba(11,22,36,.92) 0%, rgba(11,22,36,.72) 38%, rgba(11,22,36,.12) 70%, rgba(11,22,36,0) 100%), linear-gradient(0deg, #0B1624 0%, rgba(11,22,36,0) 34%); }
 .nav { position: relative; display: flex; align-items: center; justify-content: space-between; height: 88px; gap: 24px; }
 .nav-logo { display: flex; align-items: center; gap: 12px; }
@@ -135,6 +139,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .values div { background: var(--bg); padding: 28px 28px 32px; display: flex; flex-direction: column; gap: 10px; }
 .values h3 { font-size: 18px; }
 .values p { font-size: 15px; color: var(--fg-2); line-height: 1.6; }
+/* Licensing: small, non-zoomable document previews; full copies on request */
+.certs { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; }
+.cert-main { background: var(--raised); border: 1px solid var(--line-2); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 24px; }
+.cert-main h3 { font-size: 20px; line-height: 1.3; margin: 14px 0 10px; }
+.cert-main p { font-size: 15px; color: var(--fg-2); line-height: 1.6; }
+.cert-ok { display: inline-block; font: 600 13px/1 var(--sans); color: #fff; background: #1F78AE; padding: 7px 10px; border-radius: 6px; }
+.cert-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cert { background: var(--raised); border: 1px solid var(--line); border-radius: 16px; padding: 14px 14px 18px; display: flex; flex-direction: column; gap: 6px; }
+.cert h3 { font-size: 15px; line-height: 1.35; margin-top: 8px; }
+.cert p { font-size: 13px; color: var(--fg-3); line-height: 1.45; }
+.doc { background: #F4F5F6; border-radius: 8px; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.cert-main .doc { flex: 1 1 0; aspect-ratio: auto; min-height: 220px; position: relative; }
+.cert-main .doc img { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); }
+.doc img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; }
+.cert-note { margin-top: 20px; font-size: 14px; color: var(--fg-3); }
 
 /* Contact */
 .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 64px; align-items: start; }
@@ -168,6 +187,10 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 56px; }
   .group { grid-template-columns: minmax(0, 1fr); }
   .group-media { min-height: 200px; }
   .values { grid-template-columns: minmax(0, 1fr); }
+  .certs { grid-template-columns: minmax(0, 1fr); }
+  .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cert-main { padding: 20px; gap: 18px; }
+  .cert-main .doc { flex: none; height: 260px; }
 }
 @media (max-width: 760px) {
   .wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
@@ -184,24 +207,24 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 56px; }
   .about-photos { grid-template-rows: 200px 150px; }
   .group-body { padding: 20px; }
   .grade { grid-template-columns: 80px minmax(0, 1fr); }
-  .intro-mark { width: 104px; }
-  .intro-ar { font-size: 20px; }
-  .intro-en { font-size: 15px; }
+  .intro-en { letter-spacing: .14em; }
   .grade em { grid-column: 2; }
   .globe-box { aspect-ratio: 1 / 1; }
   form { grid-template-columns: minmax(0, 1fr); padding: 20px; }
   .fleet img { height: 240px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .intro-rule span { animation: none; transform: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .intro-mark, .intro-name { animation: none; } .intro-rule { animation: none; width: min(320px, 60vw); } }
 </style>
 </head>
 <body>
 
 <div class="intro" id="intro" aria-hidden="true">
   <div class="intro-inner">
-    <img class="intro-mark" src="assets/logo-mark.png" alt="">
-    <div class="intro-ar">شركة التقنية الخليجية لاستيراد الصلبوخ ذ.م.م</div>
-    <div class="intro-en">Gulf Technology for Importing Salboukh Co.</div>
+    <img class="intro-mark" src="images/logo-mark.png" alt="">
+    <div class="intro-name">
+      <div class="intro-ar">شركة التقنية الخليجية لاستيراد الصلبوخ ذ.م.م</div>
+      <div class="intro-en">Gulf Technology for Importing Salboukh Co.</div>
+    </div>
     <div class="intro-rule"><span></span></div>
   </div>
 </div>
@@ -211,12 +234,13 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 56px; }
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap">
     <nav class="nav" aria-label="Main">
-      <a class="nav-logo" href="#top"><img src="assets/logo-mark.png" alt=""><span><b>Gulf Technology for Importing Salboukh Co.</b><span class="ar">شركة التقنية الخليجية لاستيراد الصلبوخ ذ.م.م</span></span></a>
+      <a class="nav-logo" href="#top"><img src="images/logo-mark.png" alt=""><span><b>Gulf Technology for Importing Salboukh Co.</b><span class="ar">شركة التقنية الخليجية لاستيراد الصلبوخ ذ.م.م</span></span></a>
       <div class="nav-links">
         <a href="#about">About</a>
         <a href="#products">Products</a>
         <a href="#supply">Supply chain</a>
         <a href="#values">Values</a>
+        <a href="#licensing">Licensing</a>
         <a class="nav-cta" href="#contact">Contact</a>
       </div>
     </nav>
@@ -255,9 +279,9 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 56px; }
       </ul>
     </div>
     <div class="about-photos">
-      <img src="assets/grade-112.jpg" alt="1 1/2 inch heavy gabbro under its grade sign in the yard">
-      <img src="assets/quarry.jpg" alt="The quarry in the Fujairah mountains">
-      <img src="assets/armour.jpg" alt="Close up of armour rock">
+      <img src="images/grade-112.jpg" alt="1 1/2 inch heavy gabbro under its grade sign in the yard">
+      <img src="images/quarry.jpg" alt="The quarry in the Fujairah mountains">
+      <img src="images/armour.jpg" alt="Close up of armour rock">
     </div>
   </div>
 </section>
@@ -271,7 +295,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 56px; }
     </div>
     <div class="groups">
       <article class="group">
-        <div class="group-media"><img src="assets/grade-34.jpg" alt="¾ inch heavy gabbro under its blue grade sign"></div>
+        <div class="group-media"><img src="images/grade-34.jpg" alt="¾ inch heavy gabbro under its blue grade sign"></div>
         <div class="group-body">
           <div class="group-title"><h3>Heavy gabbro</h3><span>Dense stone for asphalt roads</span></div>
           <div class="grades">
@@ -282,7 +306,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 56px; }
         </div>
       </article>
       <article class="group">
-        <div class="group-media"><img src="assets/stockpile.jpg" alt="A stockpile of gabbro"></div>
+        <div class="group-media"><img src="images/stockpile.jpg" alt="A stockpile of gabbro"></div>
         <div class="group-body">
           <div class="group-title"><h3>Gabbro</h3><span>Concrete, sub-base and civil works</span></div>
           <div class="grades">
@@ -293,7 +317,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 56px; }
         </div>
       </article>
       <article class="group">
-        <div class="group-media"><img src="assets/limestone-b.jpg" alt="Crushed limestone"></div>
+        <div class="group-media"><img src="images/limestone-b.jpg" alt="Crushed limestone"></div>
         <div class="group-body">
           <div class="group-title"><h3>Limestone</h3><span>Road base, concrete and asphalt</span></div>
           <div class="grades">
@@ -304,7 +328,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 56px; }
         </div>
       </article>
       <article class="group">
-        <div class="group-media"><img src="assets/riprap.jpg" alt="Rip rap stone"></div>
+        <div class="group-media"><img src="images/riprap.jpg" alt="Rip rap stone"></div>
         <div class="group-body">
           <div class="group-title"><h3>Specialty and bulk</h3><span>Coastal protection, marine works and fill</span></div>
           <div class="grades">
@@ -338,7 +362,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 56px; }
       </div>
     </div>
     <div class="fleet">
-      <img src="assets/fleet.jpg" alt="A line of GTC trucks waiting to load">
+      <img src="images/fleet.jpg" alt="A line of GTC trucks waiting to load">
       <div><h3>Our delivery fleet</h3><p>From the yard to your site, anywhere in Kuwait</p></div>
     </div>
   </div>
@@ -358,6 +382,35 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 56px; }
       <div><h3>Improvement</h3><p>We keep looking for better ways to source, handle and deliver stone.</p></div>
       <div><h3>Steady growth</h3><p>We add sources and coverage carefully, so supply stays reliable as we grow.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="licensing" style="padding-top: 0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Licensing</div>
+      <h2>Licensed and approved in Kuwait</h2>
+      <p class="lead">Commercial Registration No. 431429. Every license and approval we hold, issued by the Kuwaiti authorities.</p>
+    </div>
+    <div class="certs">
+      <div class="cert-main">
+        <div>
+          <span class="cert-ok">Approved as noted</span>
+          <h3>Source approval: aggregates for asphalt pavement</h3>
+          <p>Kuwait International Airport, new runway (Package 3). Approved by the Directorate General of Civil Aviation, through Mott MacDonald, in October 2026.</p>
+        </div>
+        <div class="doc"><img src="images/cert-airport-approval.jpg" alt="Source approval letter (preview)" loading="lazy"></div>
+      </div>
+      <div class="cert-grid">
+        <div class="cert"><div class="doc"><img src="images/cert-commercial-registration.jpg" alt="Commercial registration (preview)" loading="lazy"></div><h3>Commercial registration</h3><p>Ministry of Commerce and Industry</p></div>
+        <div class="cert"><div class="doc"><img src="images/cert-import-license.jpg" alt="General import license (preview)" loading="lazy"></div><h3>General import license</h3><p>Ministry of Commerce and Industry</p></div>
+        <div class="cert"><div class="doc"><img src="images/cert-crushed-stone-license.jpg" alt="Crushed stone import license (preview)" loading="lazy"></div><h3>Crushed stone import license</h3><p>Ministry of Commerce and Industry</p></div>
+        <div class="cert"><div class="doc"><img src="images/cert-employer-signature.jpg" alt="Employer signature approval (preview)" loading="lazy"></div><h3>Employer signature approval</h3><p>Public Authority of Manpower</p></div>
+        <div class="cert"><div class="doc"><img src="images/cert-environment-certificate.jpg" alt="No environmental violations (preview)" loading="lazy"></div><h3>No environmental violations</h3><p>Environment Public Authority</p></div>
+        <div class="cert"><div class="doc"><img src="images/cert-industrial-plot-license.jpg" alt="Industrial plot license (preview)" loading="lazy"></div><h3>Industrial plot license</h3><p>Public Authority for Industry</p></div>
+      </div>
+    </div>
+    <p class="cert-note">Full copies of any document are available on request.</p>
   </div>
 </section>
 
@@ -391,22 +444,38 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 56px; }
 <footer>
   <div class="wrap foot">
     <div class="foot-name">
-      <img src="assets/logo-mark.png" alt="">
+      <img src="images/logo-mark.png" alt="">
       <div><b>Gulf Technology for Importing Salboukh Co.</b><span class="ar">شركة التقنية الخليجية لاستيراد الصلبوخ ذ.م.م</span></div>
     </div>
-    <div class="foot-links"><a href="#about">About</a><a href="#products">Products</a><a href="#supply">Supply chain</a><a href="#contact">Contact</a></div>
+    <div class="foot-links"><a href="#about">About</a><a href="#products">Products</a><a href="#supply">Supply chain</a><a href="#licensing">Licensing</a><a href="#contact">Contact</a></div>
     <small>© 2026 Gulf Technology for Importing Salboukh Co. · Mina Abdullah, Kuwait</small>
   </div>
 </footer>
 
-<script src="globe.gl.min.js"></script>
 <script>
 (function () {
   var intro = document.getElementById('intro');
-  if (/[?&]hold\b/.test(location.search)) {} else if (!/[?&]nointro\b/.test(location.search)) setTimeout(function () { intro.classList.add('done'); }, 1900); else intro.classList.add('done');
+  if (/[?&]hold\b/.test(location.search)) {} else if (!/[?&]nointro\b/.test(location.search)) setTimeout(function () { intro.classList.add('done'); }, 2400); else intro.classList.add('done');
   document.getElementById('enq').addEventListener('submit', function (e) { e.preventDefault(); });
 
-  if (typeof Globe === 'undefined' || /[?&]noglobe\b/.test(location.search)) return;
+  if (/[?&]noglobe\b/.test(location.search)) return;
+  var gEl = document.getElementById('globe'), started = false, world = null, visible = false;
+  function loadGlobe() {
+    if (started) return; started = true;
+    var sc = document.createElement('script'); sc.src = 'globe.gl.min.js'; sc.onload = startGlobe; document.body.appendChild(sc);
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        visible = e.isIntersecting;
+        if (visible) loadGlobe();
+        if (world) { if (visible) world.resumeAnimation(); else world.pauseAnimation(); }
+      });
+    }, { rootMargin: '500px 0px' }).observe(gEl);
+  } else loadGlobe();
+
+  function startGlobe() {
+  if (typeof Globe === 'undefined') return;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ROUTES = [
     { id: 'main', pts: [[29.03,48.2],[29.0,48.6],[28.75,49.3],[28.2,50.2],[27.6,51.0],[26.95,52.0],[26.5,53.0],[26.1,54.0],[26.0,55.0],[26.2,55.5],[26.45,56.1],[26.6,56.4]] },
@@ -427,7 +496,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 56px; }
   function col(r) { var o = on(r); if (r.base) return o ? 'rgba(74,156,199,0.55)' : 'rgba(74,156,199,0.16)'; return o ? '#9fd3f0' : 'rgba(0,0,0,0)'; }
   var PATHS = []; ROUTES.forEach(function (r) { PATHS.push({ id: r.id, pts: r.pts, base: true }); PATHS.push({ id: r.id, pts: r.pts, base: false }); });
   var el = document.getElementById('globe');
-  var world = Globe({ animateIn: !reduce })(el)
+  world = Globe({ animateIn: !reduce })(el)
     .backgroundColor('rgba(0,0,0,0)').showAtmosphere(true).atmosphereColor('#2B8CBE').atmosphereAltitude(0.08).showGraticules(true)
     .polygonCapColor(function () { return '#16283D'; }).polygonSideColor(function () { return 'rgba(0,0,0,0)'; })
     .polygonStrokeColor(function () { return 'rgba(232,237,245,0.2)'; }).polygonAltitude(0.003)
@@ -457,6 +526,8 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 56px; }
   window.gtcPick = pick; window.gtcWorld = world;
   document.querySelectorAll('.src').forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.id); }); });
   document.getElementById('reset').addEventListener('click', function () { selected = null; world.pointOfView(HOME, reduce ? 0 : 1200); paint(); });
+  if (!visible) world.pauseAnimation();
+  }
 })();
 </script>
 </body>
